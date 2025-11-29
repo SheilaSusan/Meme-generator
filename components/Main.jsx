@@ -8,7 +8,7 @@ export default function Main() {
     })
     const [allMemes, setAllMemes] = useState([])
     
-    useEffect(() => {
+    useEffect(() => { //Handles side effects. Operations that interact with the outside world eg API calls
         fetch("https://api.imgflip.com/get_memes")
             .then(res => res.json())
             .then(data => setAllMemes(data.data.memes))
@@ -18,8 +18,8 @@ export default function Main() {
         const randomNumber = Math.floor(Math.random() * allMemes.length)
         const newMemeUrl = allMemes[randomNumber].url
         setMeme(prevMeme => ({
-            ...prevMeme,
-            imageUrl: newMemeUrl
+            ...prevMeme,//Copies all existing properties.
+            imageUrl: newMemeUrl //gets overwritten with the random meme. This means that the top and bottom text are preserved.
         }))
     }
     
